@@ -1,0 +1,20 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": { "url": "https://www.myntra.com/men%27s-running-shoes?rawQuery=men%27s%20running%20shoes" },
+  "actions": [
+    { "step_id": "results-loaded", "action": "wait_for_timeout", "duration_ms": 5000 },
+    { "step_id": "brand-filter-puma", "action": "check", "locator": { "kind": "css", "selector": "input[type='checkbox'][value='Puma']" }, "timeout_ms": 10000 },
+    { "step_id": "filtered-results-settle", "action": "wait_for_timeout", "duration_ms": 5000 },
+    { "step_id": "open-sort-menu", "action": "click", "locator": { "kind": "css", "selector": "div.sort-sortBy" }, "timeout_ms": 10000 },
+    { "step_id": "sort-price-ascending", "action": "check", "locator": { "kind": "css", "selector": "input[type='radio'][value='price_asc']" }, "timeout_ms": 10000 },
+    { "step_id": "sorted-results-settle", "action": "wait_for_timeout", "duration_ms": 5000 }
+  ],
+  "capture": {
+    "after_each_step": ["dom", "accessibility", "screenshot", "url"],
+    "at_end": ["dom", "accessibility", "screenshot", "url"]
+  }
+}

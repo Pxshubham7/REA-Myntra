@@ -1,0 +1,14 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": { "url": "https://www.myntra.com/sports-shoes/puma/puma-men-blue-willow-running-shoes/9064145/buy" },
+  "actions": [
+    { "step_id": "product-loaded", "action": "wait_for_timeout", "duration_ms": 6000 }
+  ],
+  "capture": {
+    "at_end": ["dom", "accessibility", "screenshot", "url"]
+  }
+}

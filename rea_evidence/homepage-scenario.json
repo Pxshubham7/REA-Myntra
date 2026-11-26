@@ -1,0 +1,14 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": { "url": "https://www.myntra.com/" },
+  "actions": [
+    { "step_id": "homepage-loaded", "action": "wait_for_timeout", "duration_ms": 8000 }
+  ],
+  "capture": {
+    "at_end": ["dom", "accessibility", "screenshot", "url"]
+  }
+}

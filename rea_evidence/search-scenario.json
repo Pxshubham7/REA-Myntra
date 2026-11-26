@@ -1,0 +1,18 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "headless": false
+  },
+  "start_url": { "url": "https://www.myntra.com/" },
+  "actions": [
+    { "step_id": "search-input", "action": "fill", "locator": { "kind": "css", "selector": "input.desktop-searchBar" }, "value": { "source": "literal", "value": "men's running shoes" } },
+    { "step_id": "suggestions-settle", "action": "wait_for_timeout", "duration_ms": 1500 },
+    { "step_id": "submit-search", "action": "press", "locator": { "kind": "css", "selector": "input.desktop-searchBar" }, "key": "Enter", "timeout_ms": 12000 },
+    { "step_id": "results-settle", "action": "wait_for_timeout", "duration_ms": 6000 }
+  ],
+  "capture": {
+    "after_each_step": ["dom", "accessibility", "screenshot", "url"],
+    "at_end": ["dom", "accessibility", "screenshot", "url"]
+  }
+}
